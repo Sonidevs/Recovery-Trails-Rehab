@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recovery Trails Rehabilitation Center</title>
+<style>
+:root{
+  --primary:#0d3b66;
+  --secondary:#52b788;
+  --bg:#f4f9fb;
+  --text:#222;
+}
+body{
+  margin:0; font-family:'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--text);
+  transition:0.4s;
+}
+.dark{
+  --primary:#111; --secondary:#00b4d8; --bg:#121212; --text:#eee;
+}
+
+/* NAVIGATION */
+nav{
+  background:var(--primary); display:flex; justify-content:center; align-items:center;
+  padding:15px; position:sticky; top:0; z-index:1000; flex-wrap:wrap;
+}
+nav button{
+  background:none; border:none; color:white; margin:5px 15px; font-size:16px; cursor:pointer;
+}
+.toggle-dark{
+  position:absolute; right:20px; background:var(--secondary);
+  padding:5px 10px; border-radius:5px;
+}
+
+/* SLIDER */
+.slider {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  overflow: hidden;
+}
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.slide.active { opacity: 1; }
+.overlay {
+  background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.2));
+  color: #fff;
+  padding: 20px 40px;
+  border-radius: 10px;
+  text-align: center;
+  animation: fadeIn 2s ease-in-out;
+}
+@keyframes fadeIn { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+
+/* SLIDE BACKGROUNDS */
+.slide1 { background-image: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1650&q=80'); }
+.slide2 { background-image: url('https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=1650&q=80'); }
+.slide3 { background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1650&q=80'); }
+
+/* TABS */
+.tab{display:none; padding:40px 20px; text-align:center; animation:fade 0.5s;}
+@keyframes fade{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+h2{color:var(--primary);}
+
+/* FLIP CARDS */
+.flip-container{perspective:1000px; margin:15px auto; max-width:300px; height:180px;}
+.flip-card{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform 0.6s;}
+.flip-container:hover .flip-card{transform:rotateY(180deg);}
+.flip-front,.flip-back{position:absolute; width:100%; height:100%; backface-visibility:hidden;
+  border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px;}
+.flip-front{background:white;}
+.flip-back{background:var(--secondary); color:white; transform:rotateY(180deg);}
+.dark .flip-front{background:#1e1e1e;}
+
+/* FORMS */
+form{max-width:500px; margin:auto; display:flex; flex-direction:column;}
+input,textarea{margin:10px 0; padding:10px; border-radius:5px; border:1px solid #ccc;}
+button{padding:10px; border:none; border-radius:5px; cursor:pointer; background:var(--secondary); color:white;}
+.payment-box{background:white; padding:20px; max-width:400px; margin:auto; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); text-align:left;}
+.dark .payment-box{background:#1e1e1e;}
+.chatbox{max-width:400px; margin:auto; display:flex; flex-direction:column;}
+.chatbox input{padding:10px; margin-bottom:10px;}
+
+/* VIDEO GALLERY */
+.video-gallery{display:flex; flex-wrap:wrap; justify-content:center;}
+.video-gallery video{margin:10px; max-width:300px; border-radius:10px;}
+
+/* STAFF POSTS */
+.post-box{background:white; padding:15px; margin:10px auto; max-width:400px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+.dark .post-box{background:#1e1e1e;}
+
+/* ADMIN TABLE */
+table{border-collapse:collapse; width:90%; margin:auto; margin-top:20px;}
+th,td{border:1px solid #ccc; padding:10px; text-align:center;}
+th{background:var(--primary); color:white;}
+.dark th{background:#111; color:white;}
+
+footer{background:var(--primary); color:white; text-align:center; padding:20px;}
+</style>
+</head>
+<body>
+
+<nav>
+<button onclick="openTab('home')">Home</button>
+<button onclick="openTab('about')">About</button>
+<button onclick="openTab('staff')">Staff</button>
+<button onclick="openTab('admission')">Admission</button>
+<button onclick="openTab('dashboard')">Dashboard</button>
+<button onclick="openTab('chat')">AI Chat</button>
+<button onclick="openTab('videos')">Videos</button>
+<button onclick="openTab('staffportal')">Staff Portal</button>
+<button onclick="openTab('director')">Director</button>
+<button onclick="openTab('social')">Social Media</button>
+<button onclick="openTab('admin')">System Admin</button>
+<button class="toggle-dark" onclick="toggleDark()">🌙 Dark</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="tab" style="display:block;">
+  <div class="slider">
+    <div class="slide slide1 active">
+      <div class="overlay"><h1>Professional Rehabilitation Care</h1><p>Compassion. Treatment. Recovery.</p></div>
+    </div>
+    <div class="slide slide2">
+      <div class="overlay"><h1>Peaceful Healing Environment</h1><p>Safe & Secure Programs</p></div>
+    </div>
+    <div class="slide slide3">
+      <div class="overlay"><h1>24/7 Support System</h1><p>Your Recovery Journey Begins Today</p></div>
+    </div>
+  </div>
+  <h2>Welcome to Recovery Trails</h2>
+  <p>We provide world-class rehabilitation programs and mental health recovery support.</p>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="tab">
+<h2>About Us</h2>
+<p>Certified professionals delivering structured detox, therapy, and long-term rehabilitation programs to ensure sustainable recovery.</p>
+</div>
+
+<!-- STAFF -->
+<div id="staff" class="tab">
+<h2>Our Professional Team</h2>
+<div class="flip-container"><div class="flip-card"><div class="flip-front"><h3>Barasa</h3><p>Senior Therapist</p></div><div class="flip-back"><blockquote>"Recovery is a journey, not a race. We walk with every patient step by step."</blockquote></div></div></div>
+<div class="flip-container"><div class="flip-card"><div class="flip-front"><h3>Ann</h3><p>Clinical Psychologist</p></div><div class="flip-back"><blockquote>"Every mind matters. Therapy is about understanding and guiding gently."</blockquote></div></div></div>
+<div class="flip-container"><div class="flip-card"><div class="flip-front"><h3>Omusula</h3><p>Recovery Specialist</p></div><div class="flip-back"><blockquote>"Healing comes with patience and compassion. We create safe spaces."</blockquote></div></div></div>
+<div class="flip-container"><div class="flip-card"><div class="flip-front"><h3>Purity</h3><p>Therapy Coordinator</p></div><div class="flip-back"><blockquote>"Coordination and care are key. We design programs that truly help."</blockquote></div></div></div>
+<div class="flip-container"><div class="flip-card"><div class="flip-front"><h3>Agnes</h3><p>Rehabilitation Assistant</p></div><div class="flip-back"><blockquote>"Support is everything. Every patient deserves attention and encouragement."</blockquote></div></div></div>
+<div class="flip-container"><div class="flip-card"><div class="flip-front"><h3>Osano</h3><p>Medical Officer</p></div><div class="flip-back"><blockquote>"Health is the foundation of recovery. We ensure every patient is medically safe."</blockquote></div></div></div>
+<div class="flip-container"><div class="flip-card"><div class="flip-front"><h3>Christine</h3><p>Support Staff</p></div><div class="flip-back"><blockquote>"Small acts of care make a big difference in recovery."</blockquote></div></div></div>
+</div>
+
+<!-- ADMISSION -->
+<div id="admission" class="tab">
+<h2>Admission Form</h2>
+<form id="admissionForm">
+<h3>Patient Information</h3>
+<input type="text" placeholder="Full Name" required id="patientName">
+<input type="number" placeholder="Age" required id="patientAge">
+<input type="text" placeholder="Condition" required id="patientCondition">
+<h3>Guardian Information</h3>
+<input type="text" placeholder="Guardian Full Name" required id="guardianName">
+<input type="email" placeholder="Guardian Email" required id="guardianEmail">
+<input type="tel" placeholder="Guardian Phone" required id="guardianPhone">
+<button type="submit">Proceed to Payment</button>
+</form>
+
+<div class="payment-box" id="mpesaPayment" style="display:none;">
+<h2>Secure Payment via Mpesa</h2>
+<p>Program Fee: <strong>KES 50,000</strong></p>
+<p>Pay to Till Number: <strong>123456</strong></p>
+<p>Enter transaction code after payment:</p>
+<input type="text" placeholder="Mpesa Transaction Code" id="mpesaCode">
+<button onclick="confirmPayment()">Confirm Payment</button>
+<p id="paymentMsg"></p>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="tab">
+<h2>Admission Dashboard</h2>
+<div class="post-box"><h3>Total Admissions</h3><p id="totalAdmissions">0</p></div>
+<div class="post-box"><h3>Confirmed Payments</h3><p id="confirmedPayments">0</p></div>
+</div>
+
+<!-- AI CHAT -->
+<div id="chat" class="tab">
+<h2>AI Assistant</h2>
+<div class="chatbox">
+<input type="text" id="chatInput" placeholder="Ask something...">
+<button onclick="chat()">Send</button>
+<p id="chatResponse"></p>
+</div>
+</div>
+
+<!-- VIDEO UPLOAD -->
+<div id="videos" class="tab">
+<h2>Video Upload</h2>
+<input type="file" id="videoInput" accept="video/*" multiple>
+<div class="video-gallery" id="videoGallery"></div>
+</div>
+
+<!-- STAFF PORTAL -->
+<div id="staffportal" class="tab">
+<h2>Staff Login Portal</h2>
+<div id="staffLoginDiv">
+<input type="text" id="staffUser" placeholder="Username">
+<input type="password" id="staffPass" placeholder="Password">
+<button onclick="staffLogin()">Login</button>
+<p id="loginMsg"></p>
+</div>
+<div id="staffDashboard" style="display:none;">
+<h3>Welcome Staff!</h3>
+<textarea id="staffPost" placeholder="Write a post..."></textarea>
+<button onclick="addStaffPost()">Post</button>
+<div id="staffPostsArea"></div>
+<button onclick="staffLogout()">Logout</button>
+</div>
+</div>
+
+<!-- DIRECTOR TAB -->
+<div id="director" class="tab">
+<h2>Director</h2>
+<img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36" alt="Director" style="max-width:200px; border-radius:10px;">
+<h3>Dr. Linus Gitonga</h3>
+<p>Director of Recovery Trails Rehabilitation Center. Our mission is to provide compassionate, evidence-based care to help every patient achieve lasting recovery.</p>
+</div>
+
+<!-- SOCIAL MEDIA -->
+<div id="social" class="tab">
+<h2>Follow Us</h2>
+<div>
+<a href="#" target="_blank">Facebook</a> | 
+<a href="#" target="_blank">Instagram</a> | 
+<a href="#" target="_blank">LinkedIn</a> | 
+<a href="#" target="_blank">YouTube</a>
+</div>
+</div>
+
+<!-- SYSTEM ADMIN MONITOR -->
+<div id="admin" class="tab">
+<h2>System Administrator Monitoring</h2>
+<h3>Admissions & Payments</h3>
+<table>
+<tr><th>Patient Name</th><th>Guardian Name</th><th>Payment Confirmed</th></tr>
+<tbody id="adminAdmissions"></tbody>
+</table>
+<h3>Staff Posts</h3>
+<table>
+<tr><th>Post</th></tr>
+<tbody id="adminPosts"></tbody>
+</table>
+<h3>Uploaded Videos</h3>
+<table>
+<tr><th>Video Name</th></tr>
+<tbody id="adminVideos"></tbody>
+</table>
+</div>
+
+<footer>
+<p>© 2026 Recovery Trails Rehabilitation Center</p>
+<p>Website Founded by <strong>Linus Gitonga</strong></p>
+</footer>
+
+<script>
+// Tabs
+function openTab(id){
+  document.querySelectorAll('.tab').forEach(tab=>tab.style.display='none');
+  document.getElementById(id).style.display='block';
+  if(id==='home'){startSlider();}
+}
+
+// Dark mode
+function toggleDark(){document.body.classList.toggle('dark');}
+
+// Slider
+let slideIndex = 0;
+function startSlider(){
+  const slides = document.querySelectorAll('.slider .slide');
+  slides.forEach(sl=>sl.classList.remove('active'));
+  slides[slideIndex].classList.add('active');
+  slideIndex = (slideIndex+1)%slides.length;
+  setTimeout(startSlider,4000);
+}
+
+// Initialize slider if home is open
+if(document.getElementById('home').style.display==='block'){startSlider();}
+
+// Admission + Mpesa simulation
+document.getElementById('admissionForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('mpesaPayment').style.display='block';
+});
+function confirmPayment(){
+  const code=document.getElementById('mpesaCode').value;
+  if(code){document.getElementById('paymentMsg').textContent='Payment Confirmed!';}
+  else{document.getElementById('paymentMsg').textContent='Please enter transaction code.';}
+}
+
+// AI Chat simulation
+function chat(){
+  const input=document.getElementById('chatInput').value;
+  document.getElementById('chatResponse').textContent='AI says: '+input.split('').reverse().join('');
+}
+
+// Staff Portal Simulation
+function staffLogin(){
+  const u=document.getElementById('staffUser').value;
+  const p=document.getElementById('staffPass').value;
+  if(u && p){document.getElementById('staffLoginDiv').style.display='none'; document.getElementById('staffDashboard').style.display='block';}
+  else{document.getElementById('loginMsg').textContent='Invalid credentials';}
+}
+function addStaffPost(){
+  const post=document.getElementById('staffPost').value;
+  if(post){const div=document.createElement('div'); div.className='post-box'; div.textContent=post; document.getElementById('staffPostsArea').appendChild(div); document.getElementById('staffPost').value='';}
+}
+function staffLogout(){
+  document.getElementById('staffDashboard').style.display='none';
+  document.getElementById('staffLoginDiv').style.display='block';
+}
+</script>
+</body>
+</html>
